@@ -136,25 +136,30 @@ const montagoeGroup={key:'fest',tab:'Accommodations',title:'Tomorrowland · Mont
  {n:'Montagoe Ensuite 2P Comfort · 2026 price',lo:6576,hi:6833,m:1,img:FEST_IMG,link:MONTAGOE_URL,note:'Official 2026 price €5,978 pre-sale / €6,212 WorldWide sale (≈$6,576–6,833); no 2027 estimate yet, so the 2026 price is shown.'}]};
 const shippingGroup={key:'ship',tab:'Accommodations',title:'Tomorrowland wristband shipping',many:true,def:[0],opts:[
  {n:'Wristbands shipped to a US address',lo:68,hi:68,m:1,link:MONTAGOE_URL,note:'€31 per person, €62 for two (≈$68); 2026 shipping price.'}]};
+// Brussels -> Copenhagen, shared by both plans (Plan A connects on to Dublin).
+const bruCphGroup={key:'air2',tab:'Air',title:'Brussels → Copenhagen (Mon Jul 26)',many:false,opts:tGroup('air2').opts.map((o,i)=>i?o:
+ {...o,lo:151,hi:151,link:'https://www.flysas.com/en/flight-routes/brussels/copenhagen',lt:'SAS route page ↗',note:'Fastest (1h25) · SAS July 2027 one-way low €140 per person (~$151) · Live Dec 8–11, 2026'})};
 const belgiumFood=[{key:'foodbe',tab:'Food',title:'Optional Belgium dinners (Antwerp, not in the day plan)',many:true,def:[],
  opts:[...tGroup('food').opts,...tGroup('food2').opts].filter(isAntwerp)}];
 
 /* ---- The two plans ---- */
 const PLANS={
 ireland:{id:'ireland',tag:'Plan A',title:'Tomorrowland + Ireland',hero:'img/cliffs-of-moher-ireland.jpg',
- tagline:'Tomorrowland · Dublin · Ireland',route:'STL → Brussels (Tomorrowland, Boom) → Dublin → STL',dates:'Wed Jul 21 – Sun Aug 1, 2027',
+ tagline:'Tomorrowland · Dublin · Ireland',route:'STL → Brussels (Tomorrowland, Boom) → Copenhagen → Dublin → STL',dates:'Wed Jul 21 – Sun Aug 1, 2027',
  rosa:[12600,15100],rosaNote:'Rosa\'s all-in estimate for two, Montagoe package included',
  places:['Belgium','Ireland'],
- badges:[['live','STL→Brussels / Dublin→STL: $1,091 pp · Live Dec 11'],['pend','Brussels → Dublin: fare pending from Rosa']],
- caveats:['The Brussels → Dublin flight (Mon Jul 26) has no fare yet; it is left out of the itemized total until Rosa prices it.',
+ badges:[['live','STL→Brussels / Dublin→STL: $1,091 pp · Live Dec 11'],['live','Brussels → Copenhagen: SAS from €140 pp (~$151)'],['live','Copenhagen → Dublin: SAS from €135 pp (~$146)']],
+ caveats:['Mon Jul 26 flies Brussels → Copenhagen → Dublin (a connection through Copenhagen, not a Brussels → Dublin flight), per Rosa. Both legs are priced.',
   'The $1,091 per person long-haul fare (out to Brussels Jul 21, home from Dublin Aug 1) was live on Dec 11, economy, and bags may cost extra. It replaces the earlier $1,550–2,400 estimate.',
   'Dublin hotels are estimates; July 2027 rates are not open yet. Aug 2 is an Irish bank holiday, so the plan flies home Aug 1.'],
  groups:[
   {key:'air',tab:'Air',title:'Long-haul · STL → Brussels (Wed Jul 21) / Dublin → STL (Sun Aug 1)',many:false,opts:[
    {n:'Economy (STL→Brussels / Dublin→STL)',lo:1091,hi:1091,m:2,link:'https://www.google.com/travel/flights',lt:'Google Flights ↗',note:'$1,091 per person · Live Dec 11, 2026 (Kayak / Google Flights, per Rosa); bags may cost extra. Dublin has US Customs preclearance, so you clear US customs before boarding. Amex Travel not compared yet.'},
    ...upgrades()]},
-  {key:'air2',tab:'Air',title:'Brussels → Dublin (Mon Jul 26)',many:false,opts:[
-   {n:'Flight Brussels → Dublin',lo:0,hi:0,m:2,pending:true,note:'Fare pending from Rosa. No Brussels → Dublin fare is in the research files yet, so nothing is counted.'}]},
+  {...bruCphGroup,title:'Brussels → Copenhagen (Mon Jul 26, first leg to Dublin)'},
+  {key:'cphdub',tab:'Air',title:'Copenhagen → Dublin (Mon Jul 26, second leg)',many:false,opts:[
+   {...tGroup('train2').opts[0],note:'Daily nonstop, ~2h20 · SAS July 2027 one-way low €135 per person (~$146) · Live'},
+   {...tGroup('train2').opts[1],note:'From DKK 508 (~$74) before bags, Live; checked bag about €21–60, so ~$110–180 pp with a bag (estimate)'}]},
   montagoeGroup,shippingGroup,
   {key:'stay',tab:'Accommodations',title:'Dublin hotel · {n} nights (Jul 26–31)',nights:6,nightly:true,many:false,opts:C3.Ireland.groups[0].opts},
   {key:'act',tab:'Activities',title:'Ireland · day trips from Dublin',many:true,def:[0,1,2],opts:C3.Ireland.groups[1].opts},
@@ -164,31 +169,36 @@ ireland:{id:'ireland',tag:'Plan A',title:'Tomorrowland + Ireland',hero:'img/clif
   ['Wed Jul 21','Fly STL → Brussels (overnight). Economy from $1,091 per person for the Brussels-in / Dublin-out ticket, live Dec 11.'],
   ['Thu Jul 22','Arrive and check in at DreamVille (Boom). The Montagoe Ensuite 2P package covers the night, so no Belgium hotel is needed.'],
   ['Fri–Sun Jul 23–25','Tomorrowland, Weekend 2 (official dates). Weekend 1 is Jul 16–18: shift everything 7 days earlier.'],
-  ['Mon Jul 26','Fly Brussels → Dublin (<b>fare pending from Rosa</b>) and settle in Dublin, no car. Avoid staying in Galway (Galway Races Jul 26–Aug 1).'],
+  ['Mon Jul 26','Fly Brussels → Copenhagen (SAS from €140, ~$151 per person), then Copenhagen → Dublin (SAS from €135, ~$146 per person), and settle in Dublin, no car. Avoid staying in Galway (Galway Races Jul 26–Aug 1).'],
   ['Tue–Wed Jul 27–28','Dublin, open days. Nothing researched or priced for these two days yet.'],
   ['Thu Jul 29','Howth Cliff Path. DART about 25 minutes, about €2.'],
   ['Fri Jul 30','Glendalough and the Wicklow Mountains with Wild Wicklow (€55, 8–9 hours).'],
   ['Sat Jul 31','Cliffs of Moher with Paddywagon (€75; pickup around 7:40 AM, back around 8 PM).'],
   ['Sun Aug 1','Fly Dublin → STL. US Customs preclearance in Dublin. Ireland\'s August bank holiday is Mon Aug 2 and may raise Dublin hotel rates.']],
  itnote:'Dates after the festival are estimates: airline calendars only show the lowest fare per month. US citizens do not need a visa for Ireland, and Ireland is not in ETIAS. Nothing is booked.',
- linkSkip:/^SAS|Ryanair|Visit Copenhagen/},
+ linkSkip:/Visit Copenhagen/},
 denmark:{id:'denmark',tag:'Plan B',title:'Tomorrowland + Denmark',hero:'img/nyhavn-copenhagen.jpg',
  tagline:'Tomorrowland · Copenhagen · Denmark',route:'STL → Brussels (Tomorrowland, Boom) → Copenhagen → STL',dates:'Wed Jul 21 – Sat Jul 31, 2027 (Sun Aug 1 optional)',
  rosa:[11800,13900],rosaAlt:[12300,14400],rosaNote:'Rosa\'s all-in estimate for two, Montagoe package included',
  places:['Belgium','Denmark'],
- badges:[['live','STL→Brussels / Copenhagen→STL: $1,183 pp (home Sat Jul 31) · Live Dec 11'],['live','Home Sun Aug 1 instead: $1,204 pp'],['','Brussels → Copenhagen: SAS from €140 · Nov 20']],
+ badges:[['live','STL→Brussels / Copenhagen→STL: $1,183 pp (home Sat Jul 31) · Live Dec 11'],['live','Home Sun Aug 1 instead: $1,204 pp'],['live','Brussels → Copenhagen: SAS from €140 pp (~$151) · Live Dec 8–11']],
  caveats:['The $1,183 per person fare (out to Brussels Wed Jul 21, home from Copenhagen Sat Jul 31) was live on Dec 11, economy, and bags may cost extra. Home Sun Aug 1 is $1,204 and adds a Copenhagen night.',
   'Copenhagen hotels are still the earlier $230–350 per night estimate (mid-range).',
-  'The SAS Brussels → Copenhagen fare (€140, about $154 per person) is from Nov 20 research.'],
+  'Day-trip prices are adult prices checked Dec 11. The 24-hour City Pass Large is the 2026 fare, so it is an estimate; the subtotal counts one pass per adult for each of the three train day trips (Louisiana, Kronborg, Roskilde). Møns Klint has no price yet.'],
  groups:[
   {key:'air',tab:'Air',title:'Long-haul · STL → Brussels (Wed Jul 21) / Copenhagen → STL',many:false,opts:[
    {n:'Economy · home Sat Jul 31',lo:1183,hi:1183,m:2,link:KAYAK_DK_URL,lt:'Kayak search ↗',note:'$1,183 per person · Live Dec 11, 2026 (Kayak / Google Flights, per Rosa); bags may cost extra. Amex Travel not compared yet.'},
    {n:'Economy · home Sun Aug 1',lo:1204,hi:1204,m:2,xn:1,link:'https://www.google.com/travel/flights',lt:'Google Flights ↗',note:'$1,204 per person · Live Dec 11, 2026 (per Rosa); bags may cost extra. Adds one Copenhagen night to the hotel count.'},
    ...upgrades('the Dublin open-jaw','this route')]},
-  {key:'air2',tab:'Air',title:'Brussels → Copenhagen (Mon Jul 26)',many:false,opts:tGroup('air2').opts},
+  bruCphGroup,
   {key:'train',tab:'Train',title:'Brussels → Copenhagen by train (alternative to flying)',many:false,def:[1],opts:tGroup('train').opts},
   montagoeGroup,shippingGroup,
   {key:'stay',tab:'Accommodations',title:'Copenhagen hotel · {n} nights (from Jul 26)',help:'Hotel prices are still the earlier estimate.',nights:5,nightly:true,many:false,def:[1],opts:accGroup('acc_cph').opts},
+  {key:'trips',tab:'Activities',title:'Copenhagen · day trips',many:true,def:[0,1,2,3],opts:[
+   {n:'Louisiana Museum of Modern Art',lo:21,hi:21,m:2,link:'https://louisiana.dk/en/plan-your-visit/opening-hours/',note:'DKK 145 per adult (~$21) · checked Dec 11, 2026 · closed Mondays; Thursdays open 11–22'},
+   {n:'Kronborg Castle',lo:20,hi:22,m:2,link:'https://kronborg.dk/en/tickets',note:'DKK 135 online / DKK 150 at the door per adult (~$20–22) · checked Dec 11, 2026'},
+   {n:'Viking Ship Museum, Roskilde',lo:25,hi:25,m:2,link:'https://www.vikingeskibsmuseet.dk/en/practical-information',note:'DKK 170 per adult in summer (~$25) · checked Dec 11, 2026'},
+   {n:'24-hour City Pass Large · trains to Louisiana, Kronborg and Roskilde (3 passes per adult)',lo:29,hi:29,m:6,note:'DKK 200 per adult per 24 hours (~$29) · 2026 fare, estimate · covers the trains for all three day trips; one pass per adult per trip day, 3 day trips, so 6 passes for two'}]},
   {key:'food',tab:'Food',title:'Copenhagen splurge dinners',many:true,def:[],opts:tGroup('food').opts.filter(o=>!isAntwerp(o))},
   {key:'food2',tab:'Food',title:'Copenhagen casual eats',many:true,def:[],opts:tGroup('food2').opts.filter(o=>!isAntwerp(o))},
   ...belgiumFood],
@@ -197,14 +207,15 @@ denmark:{id:'denmark',tag:'Plan B',title:'Tomorrowland + Denmark',hero:'img/nyha
   ['Thu Jul 22','Arrive and check in at DreamVille (Boom). The Montagoe Ensuite 2P package covers the night, so no Belgium hotel is needed.'],
   ['Fri–Sun Jul 23–25','Tomorrowland, Weekend 2 (official dates). Weekend 1 is Jul 16–18: shift everything 7 days earlier.'],
   ['Mon Jul 26','Fly Brussels → Copenhagen (SAS from €140, about 1h25).'],
-  ['Tue–Fri Jul 27–30','Copenhagen, with day trips to Møns Klint, the Louisiana Museum, Kronborg Castle and Roskilde.'],
+  ['Tue–Fri Jul 27–30','Copenhagen, with day trips on four days (exact day order not set):<br>• Møns Klint (no price researched yet)<br>• <a href="https://louisiana.dk/en/plan-your-visit/opening-hours/" target=_blank rel="noopener">Louisiana Museum</a>: DKK 145 per adult (~$21). Closed Mondays; Thursdays open 11–22.<br>• <a href="https://kronborg.dk/en/tickets" target=_blank rel="noopener">Kronborg Castle</a>: DKK 135 online / DKK 150 at the door per adult (~$20–22).<br>• <a href="https://www.vikingeskibsmuseet.dk/en/practical-information" target=_blank rel="noopener">Viking Ship Museum, Roskilde</a>: DKK 170 per adult in summer (~$25).<br>• Trains for Louisiana, Kronborg and Roskilde: 24-hour City Pass Large, DKK 200 per adult (~$29), 2026 fare so an estimate.'],
   ['Sat Jul 31','Fly Copenhagen → STL. Coming home Sun Aug 1 instead is $1,204 per person and adds a Copenhagen night.']],
  itnote:'Dates after the festival are estimates: airline calendars only show the lowest fare per month. Nothing is booked.',
- linkSkip:/Aer Lingus|CBP|Wild Wicklow|Paddywagon|Dublin/}
+ linkSkip:/Aer Lingus|CBP|Wild Wicklow|Paddywagon|Dublin|^SAS Copenhagen/}
 };
 const PLAN_IDS=Object.keys(PLANS);
 const tomorrowlandLinks=[['Montagoe Ensuite 2P package (Marc\'s link)',MONTAGOE_URL],['Montagoe Ensuite 2P, official 2026 prices (FR page)',MONTAGOE_2026_URL]];
-PLANS.denmark.extraLinks=[['Kayak: STL→Brussels Jul 21 / Copenhagen→STL Jul 31 ($1,183 pp, Live Dec 11)',KAYAK_DK_URL]];
+PLANS.ireland.extraLinks=[['SAS Brussels–Copenhagen (from €140 pp, Live Dec 8–11)','https://www.flysas.com/en/flight-routes/brussels/copenhagen']];
+PLANS.denmark.extraLinks=[['SAS Brussels–Copenhagen (from €140 pp, Live Dec 8–11)','https://www.flysas.com/en/flight-routes/brussels/copenhagen'],['Louisiana Museum · opening hours and ticket','https://louisiana.dk/en/plan-your-visit/opening-hours/'],['Kronborg Castle · tickets','https://kronborg.dk/en/tickets'],['Viking Ship Museum, Roskilde · practical information','https://www.vikingeskibsmuseet.dk/en/practical-information'],['Kayak: STL→Brussels Jul 21 / Copenhagen→STL Jul 31 ($1,183 pp, Live Dec 11)',KAYAK_DK_URL]];
 const planLinks=p=>[...tomorrowlandLinks,...(p.extraLinks||[]),...D.links.filter(([n])=>!p.linkSkip.test(n))];
 
 /* ---- State ---- */
